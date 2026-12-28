@@ -40,7 +40,7 @@ revisor-que-barra/
 ### Step 1 · Download and test — 🧠 you
 
 ```bash
-git clone https://github.com/inematds/revisor-que-barra ~/revisor-que-barra && cd ~/revisor-que-barra
+git clone https://github.com/linnoff88-dev/arckhe-revisor-que-barra ~/revisor-que-barra && cd ~/revisor-que-barra
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 barra.py motores
 ```
@@ -65,7 +65,7 @@ In your project folder, with the change made and not yet committed:
 ```bash
 git add -A && git diff --cached > /tmp/mudanca.patch
 echo "What was wrong and what should have happened." > /tmp/problema.md
-python3 ~/revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch \
+python3 ~/arckhe-revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch \
   --autor claude --quem codex --conferido "the project tests passed"
 ```
 
@@ -86,7 +86,7 @@ If it does not happen, tell me why and change nothing.
 In the new review, say what has already been objected to:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py revisar … --objecao "<the reason from the first round>"
+python3 ~/arckhe-revisor-que-barra/barra.py revisar … --objecao "<the reason from the first round>"
 ```
 
 Check: the reviewer says whether the objection was resolved. After three rounds without agreement, stop and decide yourself.
@@ -120,7 +120,7 @@ Edit `CRITERIO.md` and run the series again. Compare the two tables before adopt
 In a git project, the gate runs the review on every commit. A blocked change doesn't get in. An approved change with no notes goes in right away. An approved change with notes waits for you to read them:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
 ```
 
 Before each commit, someone writes `BARRA-PROBLEMA.md` in the project root: you or the AI that made the change. Request to paste into it:
@@ -137,12 +137,12 @@ The gate only works on this computer, and `git commit --no-verify` skips it. In 
 
 ### Step 9 · The overnight routine — 🧠 you decide
 
-An agent that fixes things on its own needs more safeguards than just the review. Our routine does this, in order: works on a copy of the project, runs the tests, goes through the reviewer, applies only what was approved, saves the command to undo it, and does not publish. Its code is in [zelador](https://github.com/inematds/zelador). This kit does not come with the routine ready to use.
+An agent that fixes things on its own needs more safeguards than just the review. Our routine does this, in order: works on a copy of the project, runs the tests, goes through the reviewer, applies only what was approved, saves the command to undo it, and does not publish. Its code is in [zelador](https://github.com/linnoff88-dev/zelador). This kit does not come with the routine ready to use.
 
 For whatever was set aside, try again later:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py fila
+python3 ~/arckhe-revisor-que-barra/barra.py fila
 ```
 
 When something in the queue is approved, the file goes to `guardados/aprovados/`. The program does not apply it: the project may have changed since then. Run `git apply --check` first.

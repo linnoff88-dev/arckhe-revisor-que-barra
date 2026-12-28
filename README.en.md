@@ -1,6 +1,6 @@
 # Revisor que Barra
 
-[![Revisor que Barra: another AI checks the change before it gets in](guia/assets/banner-en.jpg)](https://inematds.github.io/revisor-que-barra/guia/en/)
+[![Revisor que Barra: another AI checks the change before it gets in](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-revisor-que-barra/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ You ask for a fix, your AI delivers it, and you accept it because you can't chec
 
 ## 📖 User guide
 
-Full guide: **https://inematds.github.io/revisor-que-barra/guia/en/** · Build it from scratch: **[PLAYBOOK.en.md](PLAYBOOK.en.md)** · The rule: **[CRITERIO.md](CRITERIO.md)** (in Portuguese)
+Full guide: **https://linnoff88-dev.github.io/arckhe-revisor-que-barra/guia/en/** · Build it from scratch: **[PLAYBOOK.en.md](PLAYBOOK.en.md)** · The rule: **[CRITERIO.md](CRITERIO.md)** (in Portuguese)
 
 ## Ask your AI to do it with you
 
 ```
-Read the repository https://github.com/inematds/revisor-que-barra (the README, CRITERIO.md and barra.py). Explain to me in plain language what it does and what it doesn't do. Don't install or change anything before I say yes.
+Read the repository https://github.com/linnoff88-dev/arckhe-revisor-que-barra (the README, CRITERIO.md and barra.py). Explain to me in plain language what it does and what it doesn't do. Don't install or change anything before I say yes.
 Once I say yes:
 1. Download the kit into a folder outside my project and run the tests.
 2. Show which AIs I have installed and suggest one, other than you, to do the checking.
@@ -89,7 +89,7 @@ This kit lets you have another AI check what your AI changed, before the commit 
 A single file, using only the Python 3.9+ standard library. Tested on Linux with Python 3.12.
 
 ```bash
-git clone https://github.com/inematds/revisor-que-barra ~/revisor-que-barra
+git clone https://github.com/linnoff88-dev/arckhe-revisor-que-barra ~/revisor-que-barra
 cd ~/revisor-que-barra
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 barra.py motores
@@ -102,7 +102,7 @@ cd ~/meu-projeto
 git add -A
 git diff --cached > /tmp/mudanca.patch
 echo "The form accepted an email without an at sign. Now it must reject it." > /tmp/problema.md
-python3 ~/revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch --autor claude --quem codex
 ```
 
 Is the change already committed? Replace the `git diff` line with `git diff HEAD~1 HEAD > /tmp/mudanca.patch`. If the file comes out empty, the program warns you and exits with `2`.
@@ -110,7 +110,7 @@ Is the change already committed? Replace the `git diff` line with `git diff HEAD
 **Turn on the gate**, so the review runs on every commit on this computer:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
 ```
 
 Only continue if you see `Porta ligada` (gate on). Then, for each change:
@@ -152,7 +152,7 @@ Other variables: `BARRA_TEMPO` (seconds per answer, 600), `BARRA_TETO` (maximum 
 
 ## Goes well with
 
-- [revisao-cruzada](https://github.com/inematds/revisao-cruzada): four ways for one AI to talk to another about the work. Here it's only the entry gate, with a yes or no.
-- [zelador](https://github.com/inematds/zelador): the agent that fixes errors overnight, which is where this step came from.
+- [revisao-cruzada](https://github.com/linnoff88-dev/revisao-cruzada): four ways for one AI to talk to another about the work. Here it's only the entry gate, with a yes or no.
+- [zelador](https://github.com/linnoff88-dev/zelador): the agent that fixes errors overnight, which is where this step came from.
 
-A free, educational project by [INEMA.CLUB](https://inema.club). MIT License in the `LICENSE` file.
+A free, educational project by [ARCKHÉ AI](https://arckhe). MIT License in the `LICENSE` file.

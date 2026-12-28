@@ -1,6 +1,6 @@
 # Revisor que Barra
 
-[![Revisor que Barra: otra IA revisa antes de que el cambio entre](guia/assets/banner-es.jpg)](https://inematds.github.io/revisor-que-barra/guia/es/)
+[![Revisor que Barra: otra IA revisa antes de que el cambio entre](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-revisor-que-barra/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ Pides un arreglo, tu IA lo entrega y tú lo aceptas porque no puedes revisar lí
 
 ## 📖 Guía de uso
 
-Guía completa: **https://inematds.github.io/revisor-que-barra/guia/es/** · Construir desde cero: **[PLAYBOOK.es.md](PLAYBOOK.es.md)** · La regla: **[CRITERIO.md](CRITERIO.md)** (en portugués)
+Guía completa: **https://linnoff88-dev.github.io/arckhe-revisor-que-barra/guia/es/** · Construir desde cero: **[PLAYBOOK.es.md](PLAYBOOK.es.md)** · La regla: **[CRITERIO.md](CRITERIO.md)** (en portugués)
 
 ## Pídele a tu IA que lo haga contigo
 
 ```
-Lee el repositorio https://github.com/inematds/revisor-que-barra (el README, el CRITERIO.md y el barra.py). Explícame en lenguaje sencillo qué hace y qué no hace. No instales ni cambies nada antes de que yo diga que sí.
+Lee el repositorio https://github.com/linnoff88-dev/arckhe-revisor-que-barra (el README, el CRITERIO.md y el barra.py). Explícame en lenguaje sencillo qué hace y qué no hace. No instales ni cambies nada antes de que yo diga que sí.
 Cuando yo diga que sí:
 1. Descarga el kit en una carpeta fuera de mi proyecto y ejecuta las pruebas.
 2. Muéstrame qué IAs tengo instaladas y sugiere una para revisar que no seas tú.
@@ -89,7 +89,7 @@ Este kit sirve para que pongas a otra IA a revisar lo que tu IA cambió, antes d
 Un solo archivo, con la biblioteca estándar de Python 3.9+. Probado en Linux con Python 3.12.
 
 ```bash
-git clone https://github.com/inematds/revisor-que-barra ~/revisor-que-barra
+git clone https://github.com/linnoff88-dev/arckhe-revisor-que-barra ~/revisor-que-barra
 cd ~/revisor-que-barra
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 barra.py motores
@@ -102,7 +102,7 @@ cd ~/meu-projeto
 git add -A
 git diff --cached > /tmp/mudanca.patch
 echo "El formulario aceptaba un correo sin arroba. Ahora debe rechazarlo." > /tmp/problema.md
-python3 ~/revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch --autor claude --quem codex
 ```
 
 ¿El cambio ya tiene commit? Cambia la línea del `git diff` por `git diff HEAD~1 HEAD > /tmp/mudanca.patch`. Si el archivo sale vacío, el programa avisa y termina con `2`.
@@ -110,7 +110,7 @@ python3 ~/revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff 
 **Activar la puerta**, para que la revisión se ejecute en cada commit de esta computadora:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
 ```
 
 Continúa solo si aparece `Porta ligada` (puerta activada; el programa responde en portugués). Después, en cada cambio:
@@ -152,7 +152,7 @@ Otras variables: `BARRA_TEMPO` (segundos por respuesta, 600), `BARRA_TETO` (tama
 
 ## Combina con
 
-- [revisao-cruzada](https://github.com/inematds/revisao-cruzada): cuatro formas de que una IA converse con otra sobre el trabajo. Aquí es solo la puerta de entrada, con sí o no.
-- [zelador](https://github.com/inematds/zelador): el agente que arregla errores de madrugada, de donde salió esta etapa.
+- [revisao-cruzada](https://github.com/linnoff88-dev/revisao-cruzada): cuatro formas de que una IA converse con otra sobre el trabajo. Aquí es solo la puerta de entrada, con sí o no.
+- [zelador](https://github.com/linnoff88-dev/zelador): el agente que arregla errores de madrugada, de donde salió esta etapa.
 
-Proyecto educativo y gratuito de [INEMA.CLUB](https://inema.club). Licencia MIT en el archivo `LICENSE`.
+Proyecto educativo y gratuito de [ARCKHÉ AI](https://arckhe). Licencia MIT en el archivo `LICENSE`.

@@ -40,7 +40,7 @@ revisor-que-barra/
 ### Passo 1 · Baixar e testar — 🧠 você
 
 ```bash
-git clone https://github.com/inematds/revisor-que-barra ~/revisor-que-barra && cd ~/revisor-que-barra
+git clone https://github.com/linnoff88-dev/arckhe-revisor-que-barra ~/revisor-que-barra && cd ~/revisor-que-barra
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 barra.py motores
 ```
@@ -65,7 +65,7 @@ Na pasta do seu projeto, com a mudança feita e ainda sem commit:
 ```bash
 git add -A && git diff --cached > /tmp/mudanca.patch
 echo "O que estava errado e o que devia acontecer." > /tmp/problema.md
-python3 ~/revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch \
+python3 ~/arckhe-revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch \
   --autor claude --quem codex --conferido "os testes do projeto passaram"
 ```
 
@@ -86,7 +86,7 @@ Se não acontecer, me diga por quê e não mude nada.
 Na nova revisão, conte o que já foi objetado:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py revisar … --objecao "<o motivo da primeira rodada>"
+python3 ~/arckhe-revisor-que-barra/barra.py revisar … --objecao "<o motivo da primeira rodada>"
 ```
 
 Conferência: o revisor diz se a objeção foi resolvida. Em três rodadas sem acordo, pare e decida você.
@@ -120,7 +120,7 @@ Edite o `CRITERIO.md` e rode a série de novo. Compare as duas tabelas antes de 
 Num projeto com git, a porta roda a revisão em cada commit. Barrado não entra. Aprovado sem recado entra na hora. Aprovado com recado espera você ler:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
 ```
 
 Antes de cada commit, alguém escreve o `BARRA-PROBLEMA.md` na raiz do projeto: você ou a IA que fez a mudança. Pedido para colar nela:
@@ -137,12 +137,12 @@ A porta vale só neste computador, e `git commit --no-verify` passa por cima. Nu
 
 ### Passo 9 · A rotina da madrugada — 🧠 você decide
 
-Um agente que conserta sozinho precisa de mais travas do que a revisão. A nossa rotina faz nesta ordem: trabalha numa cópia do projeto, roda os testes, passa pelo revisor, aplica só o aprovado, guarda o comando para desfazer e não publica. O código dela está no [zelador](https://github.com/inematds/zelador). Este kit não traz a rotina pronta.
+Um agente que conserta sozinho precisa de mais travas do que a revisão. A nossa rotina faz nesta ordem: trabalha numa cópia do projeto, roda os testes, passa pelo revisor, aplica só o aprovado, guarda o comando para desfazer e não publica. O código dela está no [zelador](https://github.com/linnoff88-dev/zelador). Este kit não traz a rotina pronta.
 
 O que ficou guardado, tente mais tarde:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py fila
+python3 ~/arckhe-revisor-que-barra/barra.py fila
 ```
 
 Aprovado na fila, o arquivo vai para `guardados/aprovados/`. O programa não aplica: o projeto pode ter mudado desde então. Rode `git apply --check` antes.

@@ -1,6 +1,6 @@
 # Revisor que Barra
 
-[![Revisor que Barra: outra IA confere antes de a mudança entrar](guia/assets/banner.jpg)](https://inematds.github.io/revisor-que-barra/guia/)
+[![Revisor que Barra: outra IA confere antes de a mudança entrar](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-revisor-que-barra/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ Você pede um conserto, a sua IA entrega, e você aceita porque não dá para co
 
 ## 📖 Guia de uso
 
-Guia completo: **https://inematds.github.io/revisor-que-barra/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · A regra: **[CRITERIO.md](CRITERIO.md)**
+Guia completo: **https://linnoff88-dev.github.io/arckhe-revisor-que-barra/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · A regra: **[CRITERIO.md](CRITERIO.md)**
 
 ## Peça para a sua IA fazer com você
 
 ```
-Leia o repositório https://github.com/inematds/revisor-que-barra (o README, o CRITERIO.md e o barra.py). Me explique em linguagem simples o que ele faz e o que ele não faz. Não instale nem mude nada antes do meu sim.
+Leia o repositório https://github.com/linnoff88-dev/arckhe-revisor-que-barra (o README, o CRITERIO.md e o barra.py). Me explique em linguagem simples o que ele faz e o que ele não faz. Não instale nem mude nada antes do meu sim.
 Com o meu sim:
 1. Baixe o kit numa pasta fora do meu projeto e rode os testes.
 2. Mostre quais IAs eu tenho instaladas e sugira uma para conferir que não seja você.
@@ -89,7 +89,7 @@ Este kit serve para você pôr outra IA conferindo o que a sua IA mudou, antes d
 Um arquivo só, com a biblioteca padrão do Python 3.9+. Testado em Linux com Python 3.12.
 
 ```bash
-git clone https://github.com/inematds/revisor-que-barra ~/revisor-que-barra
+git clone https://github.com/linnoff88-dev/arckhe-revisor-que-barra ~/revisor-que-barra
 cd ~/revisor-que-barra
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 barra.py motores
@@ -102,7 +102,7 @@ cd ~/meu-projeto
 git add -A
 git diff --cached > /tmp/mudanca.patch
 echo "O formulário aceitava e-mail sem arroba. Agora deve recusar." > /tmp/problema.md
-python3 ~/revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch --autor claude --quem codex
 ```
 
 A mudança já tem commit? Troque a linha do `git diff` por `git diff HEAD~1 HEAD > /tmp/mudanca.patch`. Se o arquivo sair vazio, o programa avisa e sai com `2`.
@@ -110,7 +110,7 @@ A mudança já tem commit? Troque a linha do `git diff` por `git diff HEAD~1 HEA
 **Ligar a porta**, para a revisão rodar em cada commit deste computador:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
 ```
 
 Só continue se aparecer `Porta ligada`. Depois, a cada mudança:
@@ -152,7 +152,7 @@ Outras variáveis: `BARRA_TEMPO` (segundos por resposta, 600), `BARRA_TETO` (tam
 
 ## Combina com
 
-- [revisao-cruzada](https://github.com/inematds/revisao-cruzada): quatro jeitos de uma IA conversar com a outra sobre o trabalho. Aqui é só a porta de entrada, com sim ou não.
-- [zelador](https://github.com/inematds/zelador): o agente que conserta erros de madrugada, de onde esta etapa saiu.
+- [revisao-cruzada](https://github.com/linnoff88-dev/arckhe-revisao-cruzada): quatro jeitos de uma IA conversar com a outra sobre o trabalho. Aqui é só a porta de entrada, com sim ou não.
+- [zelador](https://github.com/linnoff88-dev/arckhe-zelador): o agente que conserta erros de madrugada, de onde esta etapa saiu.
 
-Projeto educacional e gratuito do [INEMA.CLUB](https://inema.club). Licença MIT no arquivo `LICENSE`.
+Projeto educacional e gratuito do [ARCKHÉ AI](https://github.com/linnoff88-dev/arckhe-revisor-que-barra). Licença MIT no arquivo `LICENSE`.

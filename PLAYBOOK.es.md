@@ -40,7 +40,7 @@ revisor-que-barra/
 ### Paso 1 · Descargar y probar — 🧠 tú
 
 ```bash
-git clone https://github.com/inematds/revisor-que-barra ~/revisor-que-barra && cd ~/revisor-que-barra
+git clone https://github.com/linnoff88-dev/arckhe-revisor-que-barra ~/revisor-que-barra && cd ~/revisor-que-barra
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 barra.py motores
 ```
@@ -65,7 +65,7 @@ En la carpeta de tu proyecto, con el cambio hecho y todavía sin commit:
 ```bash
 git add -A && git diff --cached > /tmp/mudanca.patch
 echo "Qué estaba mal y qué debía pasar." > /tmp/problema.md
-python3 ~/revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch \
+python3 ~/arckhe-revisor-que-barra/barra.py revisar --problema /tmp/problema.md --diff /tmp/mudanca.patch \
   --autor claude --quem codex --conferido "las pruebas del proyecto pasaron"
 ```
 
@@ -86,7 +86,7 @@ Si no ocurre, dime por qué y no cambies nada.
 En la nueva revisión, cuenta lo que ya se objetó:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py revisar … --objecao "<el motivo de la primera ronda>"
+python3 ~/arckhe-revisor-que-barra/barra.py revisar … --objecao "<el motivo de la primera ronda>"
 ```
 
 Comprobación: el revisor dice si la objeción se resolvió. Si después de tres rondas no hay acuerdo, detente y decide tú.
@@ -120,7 +120,7 @@ Edita `CRITERIO.md` y vuelve a correr la serie. Compara las dos tablas antes de 
 En un proyecto con git, la puerta corre la revisión en cada commit. Lo frenado no entra. Lo aprobado sin observaciones entra de inmediato. Lo aprobado con observaciones espera a que las leas:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
+python3 ~/arckhe-revisor-que-barra/barra.py porta ~/meu-projeto --autor claude --quem codex
 ```
 
 Antes de cada commit, alguien escribe `BARRA-PROBLEMA.md` en la raíz del proyecto: tú o la IA que hizo el cambio. Pedido para pegar en ella:
@@ -137,12 +137,12 @@ La puerta vale solo en esta computadora, y `git commit --no-verify` la salta. En
 
 ### Paso 9 · La rutina de madrugada — 🧠 tú decides
 
-Un agente que arregla por su cuenta necesita más seguros que la revisión. Nuestra rutina hace esto, en orden: trabaja en una copia del proyecto, corre las pruebas, pasa por el revisor, aplica solo lo aprobado, guarda el comando para deshacer y no publica. Su código está en [zelador](https://github.com/inematds/zelador). Este kit no trae la rutina lista.
+Un agente que arregla por su cuenta necesita más seguros que la revisión. Nuestra rutina hace esto, en orden: trabaja en una copia del proyecto, corre las pruebas, pasa por el revisor, aplica solo lo aprobado, guarda el comando para deshacer y no publica. Su código está en [zelador](https://github.com/linnoff88-dev/zelador). Este kit no trae la rutina lista.
 
 Lo que quedó guardado, inténtalo más tarde:
 
 ```bash
-python3 ~/revisor-que-barra/barra.py fila
+python3 ~/arckhe-revisor-que-barra/barra.py fila
 ```
 
 Si se aprueba en la fila, el archivo va a `guardados/aprovados/`. El programa no lo aplica: el proyecto puede haber cambiado desde entonces. Corre `git apply --check` antes.
